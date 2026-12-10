@@ -129,9 +129,9 @@ static class RadioLang
             foreach (var (en, es) in new[]
             {
                 ("Enfield one one, Kutaisi Ground, start up approved. Runway two five in use, wind calm, altimeter two niner niner two. Report ready to taxi.",
-                 "Enfield uno uno, Kutaisi Control de tierra, puesta en marcha autorizada. Pista dos cinco en servicio, viento en calma, altímetro dos nueve nueve dos. Notifique listo para rodar."),
+                 "Enfield uno uno, Control de tierra de Kutaisi, puesta en marcha autorizada. Pista dos cinco en servicio, viento en calma, altímetro dos nueve nueve dos. Notifique listo para rodar."),
                 ("Enfield one one, Test Field Ground, taxi to holding point runway one three, wind calm, QNH one zero one three.",
-                 "Enfield uno uno, Test Field Control de tierra, ruede al punto de espera pista uno tres, viento en calma, QNH uno cero uno tres."),
+                 "Enfield uno uno, Control de tierra de Test Field, ruede al punto de espera pista uno tres, viento en calma, QNH uno cero uno tres."),
                 ("Enfield one one, hold short runway two five, wake turbulence, 2 minute interval.",
                  "Enfield uno uno, manténgase en punto de espera pista dos cinco, estela turbulenta, intervalo de 2 minutos."),
                 ("Enfield one one, runway two five, line up and wait, traffic on the runway.",
@@ -145,11 +145,11 @@ static class RadioLang
                 ("Enfield one one, traffic 2 o'clock, 5 miles, eastbound, 1000 feet above, Viper.",
                  "Enfield uno uno, tráfico a las 2, 5 millas, rumbo este, 1000 pies por encima, Viper."),
                 ("Enfield one one, Kutaisi Tower, you are entering the Kutaisi control zone without clearance, 3 miles north of the field, turn left heading three five zero, remain clear of the control zone.",
-                 "Enfield uno uno, Kutaisi Torre, está entrando en la zona de control de Kutaisi sin autorización, 3 millas al norte del campo, vire a la izquierda rumbo tres cinco cero, manténgase fuera de la zona de control."),
+                 "Enfield uno uno, Torre de Kutaisi, está entrando en la zona de control de Kutaisi sin autorización, 3 millas al norte del campo, vire a la izquierda rumbo tres cinco cero, manténgase fuera de la zona de control."),
                 ("Enfield one one, squawk four three two one, QNH one zero one three, contact Kutaisi Tower one three four decimal zero.",
-                 "Enfield uno uno, transponda cuatro tres dos uno, QNH uno cero uno tres, contacte Kutaisi Torre uno tres cuatro decimal cero."),
+                 "Enfield uno uno, transponda cuatro tres dos uno, QNH uno cero uno tres, contacte Torre de Kutaisi uno tres cuatro decimal cero."),
                 ("Enfield one one, expedite vacating, traffic C 130 on 2 mile final, contact Kutaisi Ground two six four decimal five when vacated.",
-                 "Enfield uno uno, abandone la pista sin demora, tráfico C 130 en final de 2 millas, contacte Kutaisi Control de tierra dos seis cuatro decimal cinco cuando abandone la pista."),
+                 "Enfield uno uno, abandone la pista sin demora, tráfico C 130 en final de 2 millas, contacte Control de tierra de Kutaisi dos seis cuatro decimal cinco cuando abandone la pista."),
                 ("Enfield one one, radar service terminated, squawk VFR, frequency change approved. Goodbye.",
                  "Enfield uno uno, servicio radar terminado, transponda VFR, cambio de frecuencia autorizado. Adiós."),
             })

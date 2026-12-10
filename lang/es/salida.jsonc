@@ -12,7 +12,13 @@
 
   // 2) Frases de Torre, Rodadura y Aproximación.
   "frases": {
-    // Dependencias (con mayúscula = nombre de la estación: "Kutaisi Tower" -> "Kutaisi Torre")
+    // Dependencias: "Kutaisi Ground" -> "Control de tierra de Kutaisi" (David, 10-dic). El nombre son las palabras con mayúscula delante.
+    "(?-i:((?:(?!Contact )[A-Z][\\w'-]*)(?: (?!Contact )[A-Z][\\w'-]*)*) Tower)": "Torre de $1",
+    "(?-i:((?:(?!Contact )[A-Z][\\w'-]*)(?: (?!Contact )[A-Z][\\w'-]*)*) Ground)": "Control de tierra de $1",
+    "(?-i:((?:(?!Contact )[A-Z][\\w'-]*)(?: (?!Contact )[A-Z][\\w'-]*)*) Approach)": "Aproximación de $1",
+    "(?-i:((?:(?!Contact )[A-Z][\\w'-]*)(?: (?!Contact )[A-Z][\\w'-]*)*) Departure)": "Control de Salidas de $1",
+    "(?-i:((?:(?!Contact )[A-Z][\\w'-]*)(?: (?!Contact )[A-Z][\\w'-]*)*) Center)": "Control de $1",
+    // Sin nombre delante
     "(?-i:Tower)": "Torre", "(?-i:Ground)": "Control de tierra", "(?-i:Approach)": "Aproximación",
     "(?-i:Departure)": "Control de Salidas", "(?-i:Center)": "Control",
 
