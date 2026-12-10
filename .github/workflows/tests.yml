@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
+      - name: ffmpeg (el selftest comprueba el filtro de sonido de radio)
+        run: choco install ffmpeg --no-progress -y
       - name: Build
         run: dotnet build src\DcsTheatreControl -c Release -nologo
       - name: Selftest
