@@ -2,7 +2,7 @@
   // Salida (controlador -> radio). Expresiones regulares sobre la frase en inglés del motor, sin distinguir mayúsculas
   // ((?-i:Tower) sí distingue). Cada bloque es una pasada, en este orden; dentro de un bloque, las claves más largas
   // se prueban primero y lo que ya se tradujo no se vuelve a tocar. $1, $2 = grupos. Lo que no tenga regla se dice en inglés.
-  // Fraseología: la estándar de ATC en España (RCA/SERA). Las dudas van marcadas con "DUDA".
+  // Fraseología: la estándar de ATC en España (RCA/SERA), con los cambios que pidió David el 10-dic (Control de tierra, autorizado, punto de espera, listo para despegue...).
 
   // 1) Números: primero, para que las frases de abajo puedan recogerlos ya en español.
   "numeros": {
@@ -13,8 +13,8 @@
   // 2) Frases de Torre, Rodadura y Aproximación.
   "frases": {
     // Dependencias (con mayúscula = nombre de la estación: "Kutaisi Tower" -> "Kutaisi Torre")
-    "(?-i:Tower)": "Torre", "(?-i:Ground)": "Rodadura", "(?-i:Approach)": "Aproximación",
-    "(?-i:Departure)": "Salidas", "(?-i:Center)": "Control",
+    "(?-i:Tower)": "Torre", "(?-i:Ground)": "Control de tierra", "(?-i:Approach)": "Aproximación",
+    "(?-i:Departure)": "Control de Salidas", "(?-i:Center)": "Control",
 
     // Autorizaciones
     "cleared to land": "autorizado a aterrizar",
@@ -23,20 +23,20 @@
     "cleared ILS approach": "autorizado aproximación ILS",
     "cleared direct": "autorizado directo",
     "cleared to start engines": "autorizado puesta en marcha",
-    "start ?up approved": "puesta en marcha aprobada",
+    "start ?up approved": "puesta en marcha autorizada",
     "you are not cleared to land": "no está autorizado a aterrizar",
     "you are not cleared to taxi": "no está autorizado a rodar",
     "no landing clearance": "sin autorización de aterrizaje",
-    "line up and wait": "alinee y mantenga",                       // DUDA: "alinee y mantenga" frente a "ruede a posición y mantenga"
+    "line up and wait": "ruede a posición y espere",
     "go around": "motor y al aire",
     "continue approach": "continúe la aproximación",
     "continue as cleared": "continúe según lo autorizado",
-    "frequency change approved": "cambio de frecuencia aprobado",
-    "left closed traffic approved": "circuito cerrado por la izquierda aprobado",
-    "right closed traffic approved": "circuito cerrado por la derecha aprobado",
-    "closed traffic not approved": "circuito cerrado no aprobado",
-    "departure approved": "salida aprobada",
-    "approved": "aprobado",
+    "frequency change approved": "cambio de frecuencia autorizado",
+    "left closed traffic approved": "circuito cerrado por la izquierda autorizado",
+    "right closed traffic approved": "circuito cerrado por la derecha autorizado",
+    "closed traffic not approved": "circuito cerrado no autorizado",
+    "departure approved": "salida autorizada",
+    "approved": "autorizado",
     "unable": "imposible",
 
     // Rodaje
@@ -44,9 +44,9 @@
     "taxi to the": "ruede a la",
     "taxi to": "ruede a",
     "continue taxi": "continúe el rodaje",
-    "hold short of runway": "mantenga fuera de la pista",
-    "hold short runway": "mantenga fuera de la pista",
-    "hold short": "mantenga fuera",
+    "hold short of runway": "manténgase en punto de espera pista",
+    "hold short runway": "manténgase en punto de espera pista",
+    "hold short": "punto de espera",
     "hold position": "mantenga posición",
     "holding point": "punto de espera",
     "cross runway": "cruce pista",
@@ -59,8 +59,8 @@
     "when vacated": "cuando abandone la pista",
     "report runway vacated": "notifique pista libre",
     "report ready to taxi": "notifique listo para rodar",
-    "report ready for departure": "notifique listo para salir",
-    "ready for departure": "listo para salir",
+    "report ready for departure": "notifique listo para despegue",
+    "ready for departure": "listo para despegue",
     "number (\\S+) for departure": "número $1 para la salida",
     "via": "vía",
 
@@ -199,8 +199,8 @@
     "zone transit": "tránsito por la zona",
     "bird strike": "impacto con ave",
     "hung ordnance": "armamento colgado",
-    "make straight in": "haga aproximación directa",
-    "straight-in": "aproximación directa",
+    "make straight in": "haga toma directa",
+    "straight-in": "toma directa",
     "proceed to initial": "proceda a inicial",
     "opposite direction traffic": "tráfico en sentido contrario",
     "(\\S+) meters": "$1 metros",

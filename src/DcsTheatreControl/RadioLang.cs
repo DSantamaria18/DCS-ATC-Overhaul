@@ -122,22 +122,22 @@ static class RadioLang
             Check(Load("en", tmp) == null && Code == "en" && In("solicito rodaje") == "solicito rodaje" && Out("cleared to land") == "cleared to land", "en no cambia nada");
             Check(Load("es", tmp) == null && Code == "es", "tablas es incluidas en el exe");
             Check(In("Enfield 1-1, solicito rodaje") == "Enfield 1-1, request taxi" && In("Enfield 1-1, pido rodaje") == "Enfield 1-1, request taxi", "variantes -> request taxi: " + In("Enfield 1-1, pido rodaje"));
-            Check(In("Enfield 1-1, listo para salir") == "Enfield 1-1, ready for departure" && In("listo en cabecera") == "ready for departure", "variantes -> ready for departure");
+            Check(In("Enfield 1-1, listo para salir") == "Enfield 1-1, ready for departure" && In("listo en cabecera") == "ready for departure" && In("listos para despegue") == "ready for departure", "variantes -> ready for departure");
             Check(In("Enfield 1-1, request taxi") == "Enfield 1-1, request taxi", "el inglés se sigue entendiendo");
             Check(Out("Enfield one one, say again.") == "Enfield uno uno, repita.", "salida: say again -> " + Out("Enfield one one, say again."));
             // Torre y Rodadura (fase 1): frases reales del selftest de upstream, números en español, mayúscula tras el punto
             foreach (var (en, es) in new[]
             {
                 ("Enfield one one, Kutaisi Ground, start up approved. Runway two five in use, wind calm, altimeter two niner niner two. Report ready to taxi.",
-                 "Enfield uno uno, Kutaisi Rodadura, puesta en marcha aprobada. Pista dos cinco en servicio, viento en calma, altímetro dos nueve nueve dos. Notifique listo para rodar."),
+                 "Enfield uno uno, Kutaisi Control de tierra, puesta en marcha autorizada. Pista dos cinco en servicio, viento en calma, altímetro dos nueve nueve dos. Notifique listo para rodar."),
                 ("Enfield one one, Test Field Ground, taxi to holding point runway one three, wind calm, QNH one zero one three.",
-                 "Enfield uno uno, Test Field Rodadura, ruede al punto de espera pista uno tres, viento en calma, QNH uno cero uno tres."),
+                 "Enfield uno uno, Test Field Control de tierra, ruede al punto de espera pista uno tres, viento en calma, QNH uno cero uno tres."),
                 ("Enfield one one, hold short runway two five, wake turbulence, 2 minute interval.",
-                 "Enfield uno uno, mantenga fuera de la pista dos cinco, estela turbulenta, intervalo de 2 minutos."),
+                 "Enfield uno uno, manténgase en punto de espera pista dos cinco, estela turbulenta, intervalo de 2 minutos."),
                 ("Enfield one one, runway two five, line up and wait, traffic on the runway.",
-                 "Enfield uno uno, pista dos cinco, alinee y mantenga, tráfico en la pista."),
+                 "Enfield uno uno, pista dos cinco, ruede a posición y espere, tráfico en la pista."),
                 ("Enfield one one, runway two five, wind calm, cleared for takeoff, left closed traffic approved, report base.",
-                 "Enfield uno uno, pista dos cinco, viento en calma, autorizado a despegar, circuito cerrado por la izquierda aprobado, notifique base."),
+                 "Enfield uno uno, pista dos cinco, viento en calma, autorizado a despegar, circuito cerrado por la izquierda autorizado, notifique base."),
                 ("Enfield one one, wind two four zero at eight, cleared to land.",
                  "Enfield uno uno, viento dos cuatro cero grados, ocho nudos, autorizado a aterrizar."),
                 ("Enfield one one, turn base, number 2, follow the C 130 on 1 mile final, report final.",
@@ -149,9 +149,9 @@ static class RadioLang
                 ("Enfield one one, squawk four three two one, QNH one zero one three, contact Kutaisi Tower one three four decimal zero.",
                  "Enfield uno uno, transponda cuatro tres dos uno, QNH uno cero uno tres, contacte Kutaisi Torre uno tres cuatro decimal cero."),
                 ("Enfield one one, expedite vacating, traffic C 130 on 2 mile final, contact Kutaisi Ground two six four decimal five when vacated.",
-                 "Enfield uno uno, abandone la pista sin demora, tráfico C 130 en final de 2 millas, contacte Kutaisi Rodadura dos seis cuatro decimal cinco cuando abandone la pista."),
+                 "Enfield uno uno, abandone la pista sin demora, tráfico C 130 en final de 2 millas, contacte Kutaisi Control de tierra dos seis cuatro decimal cinco cuando abandone la pista."),
                 ("Enfield one one, radar service terminated, squawk VFR, frequency change approved. Goodbye.",
-                 "Enfield uno uno, servicio radar terminado, transponda VFR, cambio de frecuencia aprobado. Adiós."),
+                 "Enfield uno uno, servicio radar terminado, transponda VFR, cambio de frecuencia autorizado. Adiós."),
             })
                 Check(Out(en) == es, $"salida: {en} -> {Out(en)}");
             Check(Out("Unbekannte Phrase bleibt.") == "Unbekannte Phrase bleibt.", "sin regla no cambia");
