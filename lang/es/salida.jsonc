@@ -1,0 +1,10 @@
+{
+  // Salida (controlador -> radio). Clave: expresión regular sobre la frase en inglés del motor ($1, $2 = grupos).
+  // Valor: el texto en español. Las claves más largas se prueban primero; lo que no tenga regla se dice en inglés.
+  // Fraseología: la estándar de ATC en España (RCA/SERA).
+  // Fase 0: solo unas pocas de ejemplo; la tabla completa de Torre y Rodadura llega en la fase 1.
+  "cleared to land": "autorizado a aterrizar",
+  "cleared for take ?off": "autorizado a despegar",
+  "runway": "pista",
+  "say again": "repita",
+}

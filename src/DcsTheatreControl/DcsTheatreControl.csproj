@@ -16,6 +16,9 @@
     <PackageReference Include="NAudio.WinMM" Version="2.2.1" />
     <None Include="..\..\airfields.txt" Link="airfields.txt" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="..\..\charts\caucasus.jsonc" LogicalName="caucasus.jsonc" />
+    <!-- Fork: radio language tables (RadioLang); a new language adds its two lines -->
+    <EmbeddedResource Include="..\..\lang\es\entrada.jsonc" LogicalName="lang-es-entrada.jsonc" />
+    <EmbeddedResource Include="..\..\lang\es\salida.jsonc" LogicalName="lang-es-salida.jsonc" />
   </ItemGroup>
 
 </Project>

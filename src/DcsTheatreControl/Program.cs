@@ -40,6 +40,7 @@ public class Config
     public int CarrierWindowLength { get; set; } = 25; // cyclic: window length in minutes
     public int CarrierCycle { get; set; } = 60;        // cyclic: minutes from window to window
     public Dictionary<string, double> CarrierWod { get; set; } = new();   // wind over deck in kt per type prefix the ship steers for (e.g. { "F-14": 30 }), otherwise 27 kt; 10-40
+    public string RadioLanguage { get; set; } = "en";  // Fork: radio language (RadioLang): "en" = as upstream, "es" = Spanish tables lang\es (pilot and controllers)
     public string Modulation { get; set; } = "AM";
     public int Coalition { get; set; } = 2;   // SRS coalition for stations without their own (A133: airfields/AWACS/AI transmit with their side)
     /// Voice per controller: Piper model, optional "@pitch" (0.9 = lower)
@@ -221,7 +222,7 @@ static partial class Program
         TestRun = args.Any(a => a is "--selftest" or "--anflugtest" or "--mptest" or "--asr-test" or "--srs-test" or "--platztest" or "--replay");
         if (args.Length >= 1 && args[0] == "--charttest") { if (args.Length > 1) Airfield.ChartFile = args[1]; ChartTest(); return 0; }   // chart data check, optionally a file instead of the embedded one
         if (args.Contains("--platztest")) { Tower.PlatzTest(Airfield.Load(Path.Combine(Root, "airfields.txt"))); return 0; }
-        if (args.Contains("--selftest")) { RadioTest(); ChartTest(); Tower.PlatzTest(Airfield.Load(Path.Combine(Root, "airfields.txt"))); QueueTest(); SideTest(); FreqTest(); CaptureTest(); ControlAiTest(); RwyTaxiTest(); QraTest(); FunkTest(); ConfigTest(); ServerInstancesTest(); ConfigTypoTest(); DiagnoseTest(); ClientVersionTest(); ElevenSpeedTest(); ChildPriorityTest(); DetachTest(); RunTimeoutTest(); TmpCleanTest(); TelemetryLoopTest(); MissionResetTest(); ReasonTest(); SpeakOrderTest(); RadioGraphTest(); Update.Test(); Update.HashCacheTest(); LlmFallback.SelfTest(); LlmRequestTest(); OcsTest(); StationNamesTest(); Tower.FlightPlanTest(); Tower.AckTest(); AtisTest(); CrewTest(); MissionSayTest(); MissionOptsTest(); VoiceFileTest(); ExpectTest(); PromptTest(); GpuTest(); int rc = Tower.SelfTest(); ReplayTest(); return rc; }   // ReplayTest last: it runs the app loop (TickAll) and leaves static state behind
+        if (args.Contains("--selftest")) { RadioTest(); ChartTest(); Tower.PlatzTest(Airfield.Load(Path.Combine(Root, "airfields.txt"))); QueueTest(); SideTest(); FreqTest(); CaptureTest(); ControlAiTest(); RwyTaxiTest(); QraTest(); FunkTest(); ConfigTest(); ServerInstancesTest(); ConfigTypoTest(); DiagnoseTest(); ClientVersionTest(); ElevenSpeedTest(); ChildPriorityTest(); DetachTest(); RunTimeoutTest(); TmpCleanTest(); TelemetryLoopTest(); MissionResetTest(); ReasonTest(); SpeakOrderTest(); RadioGraphTest(); Update.Test(); Update.HashCacheTest(); LlmFallback.SelfTest(); LlmRequestTest(); OcsTest(); StationNamesTest(); Tower.FlightPlanTest(); Tower.AckTest(); AtisTest(); CrewTest(); MissionSayTest(); MissionOptsTest(); VoiceFileTest(); ExpectTest(); PromptTest(); GpuTest(); RadioLang.SelfTest(); int rc = Tower.SelfTest(); ReplayTest(); return rc; }   // ReplayTest last: it runs the app loop (TickAll) and leaves static state behind
         if (LoadConfig() is { } configError)
         {
             var message = configError + L("\nDatei korrigieren, speichern und DCS Theatre Control erneut starten.", "\nCorrect the file, save it and restart DCS Theatre Control.");
@@ -1228,6 +1229,7 @@ static partial class Program
         Cfg.Voices.TryAdd("Departure", Cfg.Voices["Approach"]);   // AirfieldFrequencies: Departure speaks with the Approach voice
         Cfg.SrsPath = FindSrs(Cfg.SrsPath);
         Tower.AltimeterUnit = Cfg.AltimeterUnit.ToLowerInvariant();
+        if (RadioLang.Load(Cfg.RadioLanguage, Root) is { } langMsg) Log(langMsg);   // Fork: radio language tables
         Warbirds.Mode = Cfg.Warbirds.ToLowerInvariant(); Warbirds.Center = Cfg.WarbirdCenter;
         (Ops.AwacsBullseye, Ops.NewGroupNm) = (Cfg.AwacsBullseye, Math.Clamp(Cfg.AwacsNewGroupNm, 40, 200)); Ops.AwacsBraaTypes = Cfg.AwacsBraaTypes ?? [];
         Ops.Qra = Cfg.Qra ?? []; Ops.GciStyle = Cfg.GciStyle ?? "auto"; Ops.WeaponZones = Cfg.WeaponZones ?? [];
