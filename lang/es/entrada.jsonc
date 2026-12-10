@@ -1,0 +1,9 @@
+{
+  // Entrada (piloto -> motor). Clave: la frase en inglés que el motor ya entiende.
+  // Valor: lista de formas de decirlo en español (expresiones regulares, sin distinguir mayúsculas).
+  // Las variantes más largas se prueban primero. Lo que el piloto diga en inglés se sigue entendiendo igual.
+  // Fase 0: solo unas pocas de ejemplo; la tabla completa de Torre y Rodadura llega en la fase 2.
+  "request taxi": ["solicito rodaje", "solicitamos rodaje", "pido rodaje", "listo para rodar", "listos para rodar"],
+  "ready for departure": ["listo para salir", "listos para salir", "listo en cabecera", "listos en cabecera", "preparado para despegar", "listo para despegar", "listos para despegar"],
+  "say again": ["repita", "repite", "diga de nuevo"],
+}

@@ -1,0 +1,26 @@
+name: Tests
+
+# Fork: compila y pasa las pruebas de C# en Windows en cada push y PR (el programa es solo Windows).
+on:
+  push:
+    branches: [main, 'claude/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build
+        run: dotnet build src\DcsTheatreControl -c Release -nologo
+      - name: Selftest
+        run: src\DcsTheatreControl\bin\Release\net8.0-windows\DcsTheatreControl.exe --selftest
+        shell: cmd

@@ -73,7 +73,7 @@ static partial class Program
         {
             Trace("WHISPER", $"{Path.GetFileName(wav)} API {Cfg.AsrApiModel} {sw.ElapsedMilliseconds} ms conf {api.Conf:0.00} (Sender {cs}, Prompt {role ?? "allgemein"}): {api.Text}");
             if (keep) Keep(wav, api.Text);
-            return (Tower.FixNames(api.Text, names), api.Conf);
+            return (Tower.FixNames(RadioLang.In(api.Text), names), api.Conf);   // Fork: radio language -> English
         }
         AsrServer.Ensure(model, Cfg.AsrGpu ? asrDev : -1);   // resident whisper-server (background start; until it answers whisper-cli below)
         if (AsrServer.Up)
@@ -85,7 +85,7 @@ static partial class Program
             {
                 Trace("WHISPER", $"{Path.GetFileName(wav)} {Path.GetFileName(model)} server {(AsrServer.Dev < 0 ? "CPU" : $"GPU {AsrServer.Dev}")} {sw.ElapsedMilliseconds} ms conf {srv.Conf:0.00} (Sender {cs}, Prompt {role ?? "allgemein"}): {srv.Text}");
                 if (keep) Keep(wav, srv.Text);
-                return (Tower.FixNames(srv.Text, names), srv.Conf);
+                return (Tower.FixNames(RadioLang.In(srv.Text), names), srv.Conf);
             }
         }
         var json = Path.ChangeExtension(wav, null);   // -of: <wav without extension>.json
@@ -119,7 +119,7 @@ static partial class Program
         try { conf = Confidence(File.ReadAllText(json + ".json")); File.Delete(json + ".json"); } catch (Exception e) when (e is IOException or JsonException or KeyNotFoundException or InvalidOperationException) { Trace("FEHLER", $"Whisper-Sicherheit: {e.GetType().Name}: {e.Message}"); }
         Trace("WHISPER", $"{Path.GetFileName(wav)} {Path.GetFileName(model)} {(dev == -2 ? "Gerätewahl" : dev < 0 ? "CPU" : $"GPU {dev}")} {sw.ElapsedMilliseconds} ms{(queued > 100 ? $" (davon {queued} ms gewartet)" : "")} conf {conf:0.00} (Sender {cs}, Prompt {role ?? "allgemein"}): {output.Trim()}");
         if (keep) Keep(wav, output.Trim());   // corpus keeps what Whisper wrote
-        return (Tower.FixNames(output.Trim(), names), conf);
+        return (Tower.FixNames(RadioLang.In(output.Trim()), names), conf);
     }
 
     /// #28 (the first radio call of the day made DCS stutter in the air): the first whisper run reads the model from disk, builds the Vulkan pipelines
@@ -514,7 +514,7 @@ static partial class Program
             Heard(tx);   // Question to a player: radio wheel Enter suggests the answer
             var wbPilot = WarbirdTx(tx);   // warbird pilot: SCR-522 sound, 1944 controller voices
             if (Warbirds.Rewrite(tx, TypeOf(tx)) is not { } wb) return;   // warbird pilot: 1944 wording after the controller logic, alerts without radar are not said
-            tx = wb;
+            tx = wb.Role == "Info" ? wb : wb with { Text = RadioLang.Out(wb.Text) };   // Fork: radio English -> radio language (text and voice; Aired keeps the engine's English; Info hints are UI language)
             bool info = tx.Role == "Info";
             double freq = FreqOf(tx);
             var label = info ? "" : tx.Pilot || freq < 0 ? $"{tx.Station}: " : RadioLabel(tx.Station, freq);
@@ -561,7 +561,7 @@ static partial class Program
             if (!Sendable(mp3, sec)) { Trace("FEHLER", $"{Path.GetFileName(mp3)}: keine Sprachdatei, nur Text"); Show(); return; }
             if (SayQueue.IsAddingCompleted) { Show(); Transmit(mp3, freq, tx.Station, freq2, tx.Side, mod); }   // --say: wait until sent
             else Play(mp3, freq, tx.Station, Show, freq2, PrioOf(tx), sec, MaxAgeOf(tx), tx.Side, RankOf(tx),   // AI radio, picture: becomes outdated quickly
-                      tx.Live == null ? null : () => tx.Live() is { } t2 && t2 != text ? airSec = Synth(text = t2, voice, mp3, tx.Pilot, tx.Stress, PaceOf(tx), wbPilot) : -1, mod, AspectKey(tx));   // LD4: re-spoken if the BRAA has changed
+                      tx.Live == null ? null : () => tx.Live() is { } live && RadioLang.Out(live) is var t2 && t2 != text ? airSec = Synth(text = t2, voice, mp3, tx.Pilot, tx.Stress, PaceOf(tx), wbPilot) : -1, mod, AspectKey(tx));   // LD4: re-spoken if the BRAA has changed
         }
     }
 
