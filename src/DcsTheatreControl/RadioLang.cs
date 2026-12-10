@@ -163,6 +163,7 @@ static class RadioLang
             File.WriteAllText(Path.Combine(tmp, "lang", "es", "entrada.jsonc"), "{ \"request taxi\": [\"(\"] }");
             Check(Load("es", tmp) is { } msg && msg.Contains("no válida") && Code == "en" && Out("say again") == "say again", "tabla rota -> inglés");
             // coverage report: an untranslated call lands once in idioma-sin-traducir.txt
+            File.Delete(Path.Combine(tmp, "lang", "es", "entrada.jsonc"));   // the broken table from above
             Check(Load("es", tmp) == null, "es otra vez");
             Out("Enfield one one, the banana is ripe."); Out("Enfield one one, the banana is ripe."); Out("Enfield one one, roger.");
             var rep = File.ReadAllText(Path.Combine(tmp, "idioma-sin-traducir.txt"));
